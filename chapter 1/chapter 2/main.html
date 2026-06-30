@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Racing Game</title>
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    background:#222;
+    font-family:Arial;
+}
+
+.gameArea{
+    width:400px;
+    height:100vh;
+    background:#444;
+    margin:auto;
+    position:relative;
+    overflow:hidden;
+    border-left:5px solid white;
+    border-right:5px solid white;
+}
+
+.line{
+    width:10px;
+    height:100px;
+    background:white;
+    position:absolute;
+    left:195px;
+}
+
+.car{
+    width:50px;
+    height:100px;
+    background:red;
+    position:absolute;
+    bottom:20px;
+    left:175px;
+    border-radius:10px;
+}
+
+.enemy{
+    width:50px;
+    height:100px;
+    background:yellow;
+    position:absolute;
+    border-radius:10px;
+}
+
+.score{
+    position:absolute;
+    top:10px;
+    left:10px;
+    color:white;
+    font-size:25px;
+    z-index:100;
+}
+
+.startScreen{
+    position:absolute;
+    background:white;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    padding:20px;
+    text-align:center;
+    z-index:200;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="score">Score : 0</div>
+
+<div class="startScreen">
+    <h1>Car Racing Game</h1>
+    <p>Press Here To Start</p>
+</div>
+
+<div class="gameArea"></div>
+
+<script>
+
+const score = document.querySelector('.score');
+const startScreen = document.querySelector('.startScreen');
+const gameArea = document.querySelector('.gameArea');
+
+let player = {
+    speed:5,
+    score:0
+};
+
+let keys = {
+    ArrowUp:false,
+    ArrowDown:false,
+    ArrowLeft:false,
+    ArrowRight:false
+};
+
+document.addEventListener('keydown', keyDown);
+document.addEventListener('keyup', keyUp);
+
+function keyDown(e){
+    keys[e.key] = true;
+}
+
+function keyUp(e){
+    keys[e.key] = false;
+}
+
+startScreen.addEventListener('click', start);
+
+function start(){
+
+    startScreen.classList.add('hide');
+    gameArea.innerHTML = "";
+
+    player.score = 0;
+
+    window.requestAnimationFrame(playGame);
+
+    for(let x=0; x<5; x++){
+        let roadLine = document.createElement('div');
+        roadLine.setAttribute('class','line');
+        roadLine.y = x*150;
+        roadLine.style.top = roadLine.y + "px";
+        gameArea.appendChild(roadLine);
+    }
+
+    let car = document.createElement('div');
+    car.setAttribute('class','car');
+    gameArea.appendChild(car);
+
+    player.x = car.offsetLeft;
+    player.y = car.offsetTop;
+
+    player.element = car;
+
+    for(let x=0; x<3; x++){
+        let enemy = document.createElement('div');
+        enemy.setAttribute('class','enemy');
+        enemy.y = ((x+1)*350) * -1;
+        enemy.style.top = enemy.y + "px";
+        enemy.style.left = Math.floor(Math.random()*350) + "px";
+        gameArea.appendChild(enemy);
+    }
+}
+
+function moveLines(){
+
+    let lines = document.querySelectorAll('.line');
+
+    lines.forEach(function(item){
+
+        if(item.y >= 700){
+            item.y -= 750;
+        }
+
+        item.y += player.speed;
+        item.style.top = item.y + "px";
+
+    });
+}
+
+function isCollide(a,b){
+
+    aRect = a.getBoundingClientRect();
+    bRect = b.getBoundingClientRect();
+
+    return !(
+        (aRect.bottom < bRect.top) ||
+        (aRect.top > bRect.bottom) ||
+        (aRect.right < bRect.left) ||
+        (aRect.left > bRect.right)
+    );
+}
+
+function moveEnemy(car){
+
+    let enemy = document.querySelectorAll('.enemy');
+
+    enemy.forEach(function(item){
+
+        if(isCollide(car,item)){
+            endGame();
+        }
+
+        if(item.y >= 750){
+            item.y = -300;
+            item.style.left = Math.floor(Math.random()*350) + "px";
+        }
+
+        item.y += player.speed;
+        item.style.top = item.y + "px";
+
+    });
+
+}
+
+function playGame(){
+
+    let car = player.element;
+
+    moveLines();
+    moveEnemy(car);
+
+    if(keys.ArrowLeft && player.x > 0){
+        player.x -= player.speed;
+    }
+
+    if(keys.ArrowRight && player.x < 350){
+        player.x += player.speed;
+    }
+
+    if(keys.ArrowUp && player.y > 0){
+        player.y -= player.speed;
+    }
+
+    if(keys.ArrowDown && player.y < 600){
+        player.y += player.speed;
+    }
+
+    car.style.left = player.x + 'px';
+    car.style.top = player.y + 'px';
+
+    window.requestAnimationFrame(playGame);
+
+    player.score++;
+    score.innerText = "Score : " + player.score;
+}
+
+function endGame(){
+    alert("Game Over");
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>

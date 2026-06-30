@@ -1,0 +1,311 @@
+/* General */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f4f4;
+    color:#333;
+}
+
+/* Navigation Bar */
+
+.navbar{
+    background:#003366;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo i{
+    color:orange;
+    margin-right:8px;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+}
+
+.nav-links li{
+    margin:0 15px;
+}
+
+.nav-links li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+.nav-links li a:hover{
+    color:orange;
+}
+
+.btn{
+    text-decoration:none;
+    background:orange;
+    color:white;
+    padding:10px 18px;
+    border-radius:5px;
+}
+
+.btn:hover{
+    background:#ff8800;
+}
+
+/* Hero Section */
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:70px 50px;
+    background:white;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    width:500px;
+}
+
+.hero-text h1{
+    font-size:45px;
+    color:#003366;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    font-size:17px;
+    line-height:28px;
+    margin-bottom:25px;
+}
+
+.hero-btn{
+    text-decoration:none;
+    background:#003366;
+    color:white;
+    padding:12px 22px;
+    border-radius:5px;
+}
+
+.hero-btn:hover{
+    background:#0055aa;
+}
+
+.hero-image img{
+    width:420px;
+    border-radius:10px;
+}
+
+/* Features */
+
+.features{
+    padding:60px;
+    text-align:center;
+}
+
+.features h2{
+    color:#003366;
+    margin-bottom:30px;
+}
+
+.feature-box{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.card{
+    width:280px;
+    background:white;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 0 8px lightgray;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card i{
+    font-size:40px;
+    color:orange;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+/* Team */
+
+.team{
+    background:#e8f0ff;
+    padding:60px;
+    text-align:center;
+}
+
+.team h2{
+    color:#003366;
+    margin-bottom:30px;
+}
+
+.team-container{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.member{
+    background:white;
+    width:250px;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 0 8px lightgray;
+}
+
+.member:hover{
+    transform:scale(1.05);
+}
+
+.member img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+.member h3{
+    margin-bottom:8px;
+}
+
+/* Contact */
+
+.contact{
+    padding:60px;
+    text-align:center;
+}
+
+.contact h2{
+    color:#003366;
+    margin-bottom:30px;
+}
+
+form{
+    width:450px;
+    margin:auto;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid gray;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#003366;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0055aa;
+}
+
+/* Footer */
+
+footer{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.social{
+    margin:15px 0;
+}
+
+.social i{
+    font-size:22px;
+    margin:0 10px;
+    cursor:pointer;
+}
+
+.social i:hover{
+    color:orange;
+}
+
+/* Responsive Design */
+
+@media(max-width:768px){
+
+.navbar{
+    flex-direction:column;
+    gap:15px;
+}
+
+.nav-links{
+    flex-direction:column;
+    text-align:center;
+}
+
+.nav-links li{
+    margin:8px 0;
+}
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-text{
+    width:100%;
+}
+
+.hero-image img{
+    width:300px;
+    margin-top:25px;
+}
+
+.feature-box{
+    flex-direction:column;
+    align-items:center;
+}
+
+.team-container{
+    flex-direction:column;
+    align-items:center;
+}
+
+form{
+    width:100%;
+}
+
+}

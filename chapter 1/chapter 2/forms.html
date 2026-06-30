@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Forms</title>
+    <style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #74ebd5, #ACB6E5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    form{
+        background-color: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        width: 350px;
+    }
+
+    h1{
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    div{
+        margin-bottom: 15px;
+    }
+
+    label{
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #444;
+    }
+
+    input[type="text"],
+    input[type="date"]{
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    input[type="radio"]{
+        margin-right: 8px;
+    }
+
+    button{
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover{
+        background-color: #45a049;
+    }
+</style>
+</head>
+<body>
+    
+    <form action="https://www.skit.ac.in/" method="POST">
+        <div>
+            <label for="name">NAME</label>
+            <input type="text" placeholder="Enter Name" id="name" name="name" required>
+              
+            </div>
+              <div>
+            <label for="dob">DATE OF BIRTH</label>
+            <input type="date" placeholder="Enter Date of Birth" id="dob" name="dob" required>
+            </div>
+            <div>
+                <input id="terms" type="radio" required>
+                <label for="terms">I agree to the terms and conditions</label>
+            </div>
+            <div>
+                <button type="submit">Submit</button>
+            </div>
+    </form>
+</body>
+</html>
